@@ -124,6 +124,10 @@ button,input,select,textarea{font:inherit;color:inherit}
       <button class="btn" id="dlPng">Download PNG</button>
       <button class="btn ghost" id="dlSvg">Download SVG</button>
     </div>
+    <div class="dl">
+      <label class="fld" style="color:var(--mute)">Print size on A4<select id="printSize"><option value="50">5 cm wide</option><option value="80" selected>8 cm wide</option><option value="120">12 cm wide</option><option value="0">Fill the page</option></select></label>
+      <button class="btn ghost" id="printBtn">Print</button>
+    </div>
     <p class="note" id="dlMsg"></p>
     <p class="note">SVG is vector, so it prints sharp at any size. The caption in the SVG is live text in Gotham or Garage Gothic, so it needs those fonts on the computer that opens it.</p>
   </div>
@@ -333,6 +337,10 @@ const fname=ext=>`Thekla QR ${clean(S.kind==='wifi'?'WiFi '+S.ssid:payload())} $
 async function saveFile(name,data){const m=$('#dlMsg');if(!DL){m.textContent='Downloads are not available here.';return}try{await DL.save({filename:name,data});m.textContent='Saved '+name}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e&&e.message||e)}}
 $('#dlPng').onclick=async()=>{const c=document.createElement('canvas');if(!drawQR(c.getContext('2d'),S,+$('#pngSize').value))return;c.toBlob(b=>b&&saveFile(fname('png'),b),'image/png')};
 $('#dlSvg').onclick=async()=>{const s=await buildSVG(S);if(s)saveFile(fname('svg'),s)};
+$('#printBtn').onclick=async()=>{const m=$('#dlMsg'),c=document.createElement('canvas');if(!drawQR(c.getContext('2d'),S,2048))return;m.textContent='Preparing…';
+  try{const bl=await new Promise(r=>c.toBlob(r,'image/png'));const bytes=new Uint8Array(await bl.arrayBuffer());
+    await TheklaPrint.print({bytes,mime:'image/png',w:c.width,h:c.height,paper:'A4',widthMM:+$('#printSize').value||0,name:fname('pdf').replace(/\.pdf$/,' print A4.pdf'),save:(n,d)=>saveFile(n,d),msg:t=>m.textContent=t})}catch(e){m.textContent='Could not print: '+(e.message||e)}};
+addEventListener('load',()=>{if(window.TheklaPrint&&!TheklaPrint.canPrint())$('#printBtn').textContent='Print PDF'});
 function status(t){$('#status').textContent=t}
 
 /* ---------- start ---------- */
@@ -351,6 +359,8 @@ addEventListener('load',()=>{drawOptions();drawSaved();render()});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="assets/brand/ui.js"></script>
+<script src="assets/print/print.js"></script>
 </body>
 </html>

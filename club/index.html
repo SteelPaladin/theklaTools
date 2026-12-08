@@ -185,7 +185,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <section class="fmt" data-fmt="fb"><header><h2>Facebook 2048×1080</h2><span class="info"></span></header><div class="tiles"></div></section>
 </main>
 </div>
-<div class="zoom" id="zoom" hidden><div class="box"><canvas id="zoomCv"></canvas><div class="row"><button class="btn" id="zoomSave">Save this image</button><button class="btn ghost" id="zoomClose">Close</button></div><span id="zoomMsg" style="color:#e6d6ea;font-size:13px"></span></div></div>
+<div class="zoom" id="zoom" hidden><div class="box"><canvas id="zoomCv"></canvas><div class="row"><button class="btn" id="zoomSave">Save this image</button><label style="display:inline-flex;align-items:center;gap:6px;color:#cfd8da;font-size:13px">Paper<select id="zoomPaper" style="min-height:42px;border-radius:7px;padding:6px 8px;background:#2c1838;color:#fff;border:1px solid #7a5a85;font-size:15px"><option value="A4">A4</option><option value="A3">A3</option></select></label><button class="btn ghost" id="zoomPrint">Print</button><button class="btn ghost" id="zoomClose">Close</button></div><span id="zoomMsg" style="color:#e6d6ea;font-size:13px"></span></div></div>
 
 <script>
 {
@@ -351,8 +351,11 @@ function renderAll(){LIST=inRange();for(const fk of FKS)FITS[fk]=fit(fk);const [
   $('#seasonHint').textContent='Automatic now: '+autoSeason();sizeTable()}
 let rq=0;const render=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(renderAll)};
 let ZO=null;
-function openZoom(fk,i){ZO=outputs(fk)[i];const F=FMT[fk],cv=$('#zoomCv'),h=Math.min(1700,F.H*1.3);cv.height=Math.round(h);cv.width=Math.round(h*F.W/F.H);drawPage(cv.getContext('2d'),ZO,cv.width/F.W,0,true);$('#zoomMsg').textContent='';$('#zoom').hidden=false;$('#zoomClose').focus()}
-$('#zoomClose').onclick=()=>$('#zoom').hidden=true;$('#zoom').onclick=e=>{if(e.target.id==='zoom')$('#zoom').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').hidden=true});
+function openZoom(fk,i){ZO=outputs(fk)[i];const F=FMT[fk],cv=$('#zoomCv'),h=Math.min(1700,F.H*1.3);cv.height=Math.round(h);cv.width=Math.round(h*F.W/F.H);drawPage(cv.getContext('2d'),ZO,cv.width/F.W,0,true);$('#zoomMsg').textContent='';$('#zoomPaper').value=fk==='a3'?'A3':'A4';$('#zoom').hidden=false;$('#zoomClose').focus()}
+$('#zoomClose').onclick=()=>$('#zoom').hidden=true;
+$('#zoomPrint').onclick=async()=>{if(!ZO)return;const m=$('#zoomMsg');m.textContent='Preparing…';try{const dpi=ZO.fk==='a3'?300:200,r=await renderFile(ZO,dpi,'jpg',false),F=FMT[ZO.fk];
+  await TheklaPrint.print({bytes:r.bytes,w:F.W,h:F.H,paper:$('#zoomPaper').value,name:fname(ZO,dpi,'pdf').replace(/ \d+dpi\.pdf$/,' print '+$('#zoomPaper').value+'.pdf'),save:(n,d)=>saveFile(n,d,m),msg:t=>m.textContent=t})}catch(e){m.textContent='Could not print: '+(e.message||e)}};
+addEventListener('load',()=>{if(window.TheklaPrint&&!TheklaPrint.canPrint())$('#zoomPrint').textContent='Print PDF'});$('#zoom').onclick=e=>{if(e.target.id==='zoom')$('#zoom').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').hidden=true});
 
 /* ---------- export ---------- */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -518,5 +521,6 @@ document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',(
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="assets/brand/ui.js"></script>
+<script src="assets/print/print.js"></script>
 </body>
 </html>
