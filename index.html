@@ -43,8 +43,9 @@ footer{margin-top:44px;display:flex;justify-content:center;gap:clamp(14px,3vw,30
 footer a{color:var(--red);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
 footer a:hover{text-decoration:underline}
 footer svg{height:18px;width:auto}
-@media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool,.tool:nth-child(-n+2){grid-column:span 1}.tool:last-child{grid-column:span 2}.tool:last-child .pic{aspect-ratio:21/9}}
-@media(max-width:640px){.flash{width:46px}.wrap{padding-left:60px;padding-right:60px}.fonts{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.tool:last-child{grid-column:span 1}.tool:last-child .pic{aspect-ratio:4/3}}
+.tool:last-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto}.tool:last-child .pic{aspect-ratio:auto;height:100%;min-height:220px;border-bottom:0;border-right:2px solid var(--navy)}.tool:last-child .txt{align-content:center;padding:22px 26px}
+@media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool,.tool:nth-child(-n+2){grid-column:span 1}.tool:last-child,.tool:nth-child(3){grid-column:1/-1}.tool:nth-child(3){grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto}.tool:nth-child(3) .pic{aspect-ratio:auto;height:100%;min-height:220px;border-bottom:0;border-right:2px solid var(--navy)}.tool:nth-child(3) .txt{align-content:center;padding:22px 26px}}
+@media(max-width:640px){.flash{width:46px}.wrap{padding-left:60px;padding-right:60px}.fonts{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.tool:last-child,.tool:nth-child(3){grid-column:auto;grid-template-columns:none;grid-template-rows:auto 1fr}.tool:last-child .pic,.tool:nth-child(3) .pic{aspect-ratio:4/3;height:auto;min-height:0;border-right:0;border-bottom:2px solid var(--navy)}}
 @media(max-width:420px){.flash{display:none}.wrap{padding-left:18px;padding-right:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -66,6 +67,11 @@ footer svg{height:18px;width:auto}
     <a class="tool" href="club/">
       <span class="pic"><img src="assets/home/club.jpg" alt="" loading="lazy" width="640" height="800"></span>
       <span class="txt"><b>Club listings</b><span>Club nights on the Thekla Club gradient, with LOW TIX and SOLD OUT stickers, QR codes and colour shifts.</span><em>A3 · 4:5 · 9:16 · Facebook</em></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="tool" href="week/">
+      <span class="pic"><img src="assets/home/week.jpg" alt="" loading="lazy" width="640" height="800"></span>
+      <span class="txt"><b>What’s on this week</b><span>The week’s gigs and club nights in one post, pulled straight from the listings tools.</span><em>4:5 · 9:16 · Facebook</em></span>
       <span class="go" aria-hidden="true">→</span>
     </a>
     <a class="tool" href="settimes/">
