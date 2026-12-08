@@ -1,0 +1,11 @@
+{
+  "backgrounds": {
+    "s916": "backgrounds/SetTimes9x16Background.jpg",
+    "a3": "backgrounds/SetTimesA3Background.jpg",
+    "fb": "backgrounds/SetTimesFacebookBackground.jpg"
+  },
+  "fonts": {
+    "ultra": "",
+    "medium": ""
+  }
+}
