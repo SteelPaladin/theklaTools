@@ -5,6 +5,7 @@ Makes Thekla gig-listings graphics from a list of shows, in three formats:
 - **9:16 story** (1080×1920 at 72 DPI, 4500×8000 at 300 DPI)
 - **4:5 carousel**: cover plus listing slides (1080×1350 / 4500×5625)
 - **A3 poster** (842×1191 / 3508×4961, optional 3 mm bleed and print PDF)
+- **Facebook** (2048×1080 / 8533×4500): always one page, with columns and text size chosen to fit every show
 
 Pick a month, week or custom date range, paste or import shows, and export a zip of PNG/JPG files at 72 and/or 300 DPI. The layout follows the original InDesign template (`TheklaGigListingsTemplate.idml`).
 
@@ -27,7 +28,8 @@ The flash-design backgrounds are included and load for everyone. Anything listed
     "s916": "backgrounds/IGS white.png",
     "s45c": "backgrounds/Brand Pack 1.png",
     "s45i": "backgrounds/Brand Pack 2.png",
-    "a3":   "backgrounds/IGS white.png"
+    "a3":   "backgrounds/IGS white.png",
+    "fb":   "backgrounds/Facebook.png"
   },
   "fonts": {
     "display": "",
@@ -43,6 +45,7 @@ The flash-design backgrounds are included and load for everyone. Anything listed
 | `s45c` | 4:5 carousel cover background |
 | `s45i` | 4:5 listing slides background |
 | `a3` | A3 poster background (falls back to `s916`) |
+| `fb` | Facebook background (without one, the 9:16 side borders are used) |
 | `display` | Titles: Garage Gothic Black |
 | `body` | Dates and footer: Gotham Medium |
 | `names` | Artist names: Gotham Ultra (optional, falls back to `body`) |

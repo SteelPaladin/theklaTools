@@ -63,7 +63,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <aside class="side">
   <div class="brandbar">
     <svg id="sideLogo" aria-hidden="true"></svg>
-    <div><h1>Listings maker</h1><p>9:16 story · 4:5 carousel · A3 poster</p></div>
+    <div><h1>Listings maker</h1><p>9:16 story · 4:5 carousel · A3 poster · Facebook</p></div>
   </div>
   <div class="range">
     <div class="seg" role="group" aria-label="Date range">
@@ -171,6 +171,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <label class="chk"><input type="checkbox" id="x_s916" checked> 9:16 story</label>
     <label class="chk"><input type="checkbox" id="x_s45" checked> 4:5 carousel (cover + listing slides)</label>
     <label class="chk"><input type="checkbox" id="x_a3" checked> A3 poster</label>
+    <label class="chk"><input type="checkbox" id="x_fb" checked> Facebook 2048×1080</label>
     <h3>Resolution</h3>
     <label class="chk"><input type="checkbox" id="x_72" checked> 72 DPI (screen)</label>
     <label class="chk"><input type="checkbox" id="x_300" checked> 300 DPI (print)</label>
@@ -215,6 +216,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <section class="fmt" data-fmt="s916"><header><h2>9:16 Story</h2><span class="info"></span></header><div class="tiles"></div></section>
   <section class="fmt" data-fmt="s45"><header><h2>4:5 Carousel</h2><span class="info"></span></header><div class="tiles"></div></section>
   <section class="fmt" data-fmt="a3"><header><h2>A3 Poster</h2><span class="info"></span></header><div class="tiles"></div></section>
+  <section class="fmt" data-fmt="fb"><header><h2>Facebook 2048×1080</h2><span class="info"></span></header><div class="tiles"></div></section>
 </main>
 </div>
 <div class="zoom" id="zoom" hidden><div class="box"><canvas id="zoomCv"></canvas><div class="row"><button class="btn" id="zoomSave">Save this image</button><button class="btn ghost" id="zoomClose">Close</button></div><span id="zoomMsg" style="color:#cfd8da;font-size:13px"></span></div></div>
@@ -247,16 +249,21 @@ const FMT={
   a3:{W:841.89,H:1190.55,base:12.1,autoCols:[2,3,4],
     defs:{l:170,r:170,t:231,b:165,gut:14.9},
     title:{cx:420.95,top:48.6,s1:96,s2:33.2,maxW:520},
-    footer:{y:1090,logoW:60,logoH:51.3,gap:19.5,size:15.85,lh:17},bleed:8.504}
+    footer:{y:1090,logoW:60,logoH:51.3,gap:19.5,size:15.85,lh:17},bleed:8.504},
+  fb:{W:2048,H:1080,base:16.5,autoCols:[1,2,3,4,5,6],minScale:.3,maxK:2.2,onePage:true,
+    defs:{l:255,r:255,t:225,b:130},gutDef:30,
+    title:{cx:1024,top:34,s1:104,s2:46,maxW:1400},
+    footer:{y:968,logoW:81.8,logoH:70,gap:24,size:20,lh:22}}
 };
-const fmtDef=fk=>({cols:'auto',size:'auto',fixed:FMT[fk].base,maxSize:+(FMT[fk].base*1.5).toFixed(1),maxPages:fk==='s45'?3:1,align:'auto',valign:'center',balance:true,
+FMT.fb.defs.gut=30;
+const fmtDef=fk=>({cols:'auto',size:'auto',fixed:FMT[fk].base,maxSize:+(FMT[fk].base*(FMT[fk].maxK||1.5)).toFixed(1),maxPages:fk==='s45'?3:1,align:'auto',valign:'center',balance:true,
   ...FMT[fk].defs,titleScale:100,titleY:0,footY:0});
-const FMT_NAME={s916:'Story 9-16',s45:'Carousel 4-5',a3:'Poster A3'};
+const FMT_NAME={s916:'Story 9-16',s45:'Carousel 4-5',a3:'Poster A3',fb:'Facebook 2048x1080'};
 const DEF={range:{mode:'month',month:iso(today).slice(0,7),week:iso(today),from:iso(today),to:iso(addD(today,30))},
   title:'THEKLA',subtitle:'',a3Suffix:'LISTINGS',dateYear:true,caps:true,spacing:0.6,
   colors:{navy:'#001E28',red:'#BD1212',pink:'#E52342',cream:'#F4F1E8',bg:'#F7F7F7'},
   footer:{show:true,icons:true,web:'theklabristol.co.uk',ig:'theklabris',fb:'theklabristol'},logo:true,innerHeader:'auto',
-  guides:false,fmt:{s916:fmtDef('s916'),s45:fmtDef('s45'),a3:fmtDef('a3')}};
+  guides:false,fmt:{s916:fmtDef('s916'),s45:fmtDef('s45'),a3:fmtDef('a3'),fb:fmtDef('fb')}};
 let S=clone(DEF), shows=[], brand={fonts:{},bgs:{}};
 const deepMerge=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')deepMerge(a[k],b[k]);else if(b[k]!==undefined)a[k]=b[k]}return a};
 
@@ -306,7 +313,7 @@ async function loadBg(slot){
   BGIMG[slot]=null;const b=eff('bgs',slot);if(!b||!b.url)return;
   try{const bl=await(await fetch(b.url)).blob();const img=new Image();img.src=URL.createObjectURL(bl);await img.decode();BGIMG[slot]=img}catch(e){note(`Couldn't read the ${slot} background.`)}
 }
-function bgFor(fk,kind){return fk==='s916'?BGIMG.s916:fk==='a3'?(BGIMG.a3||BGIMG.s916):kind==='cover'?BGIMG.s45c:BGIMG.s45i}
+function bgFor(fk,kind){return fk==='s916'?BGIMG.s916:fk==='a3'?(BGIMG.a3||BGIMG.s916):fk==='fb'?BGIMG.fb:kind==='cover'?BGIMG.s45c:BGIMG.s45i}
 
 /* ---------- vector marks ---------- */
 const P={logo:new Path2D(A.logo[1]),ig:new Path2D(A.ig[1]),fbtw:new Path2D(A.fbtw[1])};
@@ -365,15 +372,15 @@ function layoutAt(fk,c,s,maxPages){const cols=colsFor(fk,c);const ents=[];
 let LIST=[];
 function fit(fk){
   const F=FMT[fk],o=S.fmt[fk];const cands=o.cols==='auto'?F.autoCols:[+o.cols];
-  const maxP=Math.max(1,+o.maxPages||1);let best=null,warn='';
+  const maxP=F.onePage?1:Math.max(1,+o.maxPages||1);const minK=F.minScale||.5;let best=null,warn='';
   if(!LIST.length){const c=cands[cands.length-1];return{c,s:F.base,cols:colsFor(fk,c),pages:[{cols:colsFor(fk,c).map(()=>[]),ends:[]}],warn:''}}
-  const top=Math.max(4,+o.maxSize||F.base*1.5);const bestAt=p=>{let b=null;for(const c of cands){let lo=Math.min(F.base*.5,top*.5),hi=top;
+  const top=Math.max(4,+o.maxSize||F.base*1.5);const bestAt=p=>{let b=null;for(const c of cands){let lo=Math.min(F.base*minK,top*minK),hi=top;
       if(!layoutAt(fk,c,lo,p))continue;
       if(layoutAt(fk,c,hi,p))lo=hi;else for(let i=0;i<16;i++){const m=(lo+hi)/2;if(layoutAt(fk,c,m,p))lo=m;else hi=m}
       if(!b||lo>b.s+.05)b={c,s:lo}}return b};
   if(o.size==='auto'){
     for(let p=1;p<=maxP&&!best;p++){const b=bestAt(p);if(b&&(b.s>=Math.min(F.base*.95,top)-.01||p===maxP))best=b}
-    if(!best){best={c:cands[cands.length-1],s:Math.min(F.base*.5,top*.5)};warn=`Too many shows to fit ${maxP} ${maxP>1?'pages':'page'}: raise “Most pages”.`}
+    if(!best){best={c:cands[cands.length-1],s:Math.min(F.base*minK,top*minK)};warn=F.onePage?'Too many shows for one page: try a smaller column gap or margins.':`Too many shows to fit ${maxP} ${maxP>1?'pages':'page'}: raise “Most pages”.`}
   }else{const s=Math.max(4,+o.fixed||F.base);let pick=null;
     for(const c of cands){const r=layoutAt(fk,c,s,99);if(r&&(!pick||r.pages.length<pick.n))pick={c,n:r.pages.length}}
     best={c:pick?pick.c:cands[cands.length-1],s};if(!pick)warn='Names too big for the columns at this size.'}
@@ -417,7 +424,10 @@ function drawPage(ctx,out,scale,bleed,guides){
   const {fk,kind,page}=out,F=FMT[fk],FT=FITS[fk],o=S.fmt[fk],b=bleed||0,A=areaOf(fk);
   ctx.setTransform(scale,0,0,scale,b*scale,b*scale);
   ctx.fillStyle=S.colors.bg;ctx.fillRect(-b,-b,F.W+2*b,F.H+2*b);
-  const img=bgFor(fk,kind);if(img){const W=F.W+2*b,H=F.H+2*b,r=Math.max(W/img.naturalWidth,H/img.naturalHeight);const iw=img.naturalWidth*r,ih=img.naturalHeight*r;ctx.drawImage(img,-b+(W-iw)/2,-b+(H-ih)/2,iw,ih)}
+  const img=bgFor(fk,kind);
+  if(!img&&fk==='fb'&&BGIMG.s916){const src=BGIMG.s916,sw=src.naturalWidth*.2,k=F.H/src.naturalHeight*1.25,dw=sw*k,dh=src.naturalHeight*k,dy=(F.H-dh)/2;
+    ctx.drawImage(src,0,0,sw,src.naturalHeight,0,dy,dw,dh);ctx.drawImage(src,src.naturalWidth-sw,0,sw,src.naturalHeight,F.W-dw,dy,dw,dh)}
+  if(img){const W=F.W+2*b,H=F.H+2*b,r=Math.max(W/img.naturalWidth,H/img.naturalHeight);const iw=img.naturalWidth*r,ih=img.naturalHeight*r;ctx.drawImage(img,-b+(W-iw)/2,-b+(H-ih)/2,iw,ih)}
   const sub=subFor(fk);
   if(kind==='cover'){drawTitle(ctx,F.cover.title,sub,fk);if(S.logo){const L=F.cover.logo,w=markW('logo',L.h);mark(ctx,'logo',F.W/2-w/2,L.y+(+o.footY||0),L.h,S.colors.red)}}
   else{
@@ -435,12 +445,12 @@ let FITS={};
 function outputs(fk){const FT=FITS[fk];if(fk==='s45')return[{fk,kind:'cover',n:0,page:null},...FT.pages.map((p,i)=>({fk,kind:'inner',n:i+1,page:p}))];
   return FT.pages.map((p,i)=>({fk,kind:'main',n:i+1,page:p}))}
 const outLabel=o=>o.kind==='cover'?'Cover':o.fk==='s45'?`Slide ${o.n+1}`:FITS[o.fk].pages.length>1?`Page ${o.n}`:'';
-const TILE={s916:170,s45:220,a3:230};
+const TILE={s916:170,s45:220,a3:230,fb:460};
 function renderAll(){
-  LIST=inRange();FITS={};for(const fk of['s916','s45','a3'])FITS[fk]=fit(fk);
+  LIST=inRange();FITS={};for(const fk of['s916','s45','a3','fb'])FITS[fk]=fit(fk);
   const [a,b]=bounds();
   $('#banner').textContent=LIST.length?`${LIST.length} show${LIST.length>1?'s':''} · ${S.range.mode==='upcoming'?'all upcoming':span(a,b,false).toLowerCase().replace(/\b\w/g,m=>m.toUpperCase())+' '+pd(b).getFullYear()}`:'No shows in this date range yet: add some on the left, or pick another range.';
-  for(const fk of['s916','s45','a3']){const sec=$(`.fmt[data-fmt=${fk}]`),FT=FITS[fk],outs=outputs(fk);
+  for(const fk of['s916','s45','a3','fb']){const sec=$(`.fmt[data-fmt=${fk}]`),FT=FITS[fk],outs=outputs(fk);
     const info=sec.querySelector('.info');info.textContent=`${FT.c} column${FT.c>1?'s':''} · names ${FT.s.toFixed(1)}pt · ${outs.length} ${outs.length>1?'images':'image'}`;
     if(FT.warn){const w=document.createElement('span');w.className='warn';w.textContent=' · '+FT.warn;info.append(w)}
     const tiles=sec.querySelector('.tiles');while(tiles.children.length>outs.length)tiles.lastChild.remove();
@@ -487,7 +497,7 @@ async function saveFile(name,data,msgEl){if(!DL){msgEl.textContent='Downloads ar
   catch(e){msgEl.textContent=e&&e.code==='declined'?'Download cancelled.':e&&e.code==='too_large'?'That file is too large here: try fewer formats or JPG.':'Could not save: '+(e&&e.message||e);return false}}
 async function exportZip(){const msg=$('#exportMsg'),bar=$('#progBar'),btn=$('#exportBtn');
   if(!window.JSZip){msg.textContent='The zip library is still loading: try again in a moment.';return}
-  const fks=['s916','s45','a3'].filter(k=>$('#x_'+k).checked),dpis=[72,300].filter(d=>$('#x_'+d).checked),type=ftype(),pdf=$('#x_pdf').checked,bleed=$('#x_bleed').checked;
+  const fks=['s916','s45','a3','fb'].filter(k=>$('#x_'+k).checked),dpis=[72,300].filter(d=>$('#x_'+d).checked),type=ftype(),pdf=$('#x_pdf').checked,bleed=$('#x_bleed').checked;
   if(!fks.length||!dpis.length){msg.textContent='Pick at least one format and one resolution.';return}
   if(!LIST.length){msg.textContent='No shows in this date range to export.';return}
   const jobs=[];for(const fk of fks)for(const o of outputs(fk))for(const d of dpis)jobs.push({o,d,img:true});
@@ -507,7 +517,7 @@ async function exportZip(){const msg=$('#exportMsg'),bar=$('#progBar'),btn=$('#e
 $('#exportBtn').onclick=exportZip;
 $('#csvBtn').onclick=()=>{const q=v=>`"${String(v||'').replace(/"/g,'""')}"`;const rows=[['date','artist','tag','colour','hidden'].join(',')].concat([...shows].sort((a,b)=>a.date<b.date?-1:1).map(s=>[s.date,q(s.name),q(s.tag),s.color||'red',s.hidden?'yes':''].join(',')));
   saveFile('Thekla shows.csv',rows.join('\n'),$('#exportMsg'))};
-function sizeTable(){const rows=[['s916','9:16 story',0],['s45','4:5 slide',0],['a3','A3 poster',0],['a3','A3 + 3 mm bleed',1]];
+function sizeTable(){const rows=[['s916','9:16 story',0],['s45','4:5 slide',0],['a3','A3 poster',0],['a3','A3 + 3 mm bleed',1],['fb','Facebook',0]];
   $('#sizeRows').innerHTML=rows.map(([fk,l,b])=>`<tr><td>${l}</td><td>${pxSize(fk,72,b).join('×')}</td><td>${pxSize(fk,300,b).join('×')}</td></tr>`).join('')}
 
 /* ---------- paste parsing ---------- */
@@ -600,7 +610,7 @@ $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.set
 const BIND=[['s_title','title'],['s_subtitle','subtitle'],['s_a3Suffix','a3Suffix'],['s_dateYear','dateYear'],['s_caps','caps'],['s_spacing','spacing'],
   ['s_footShow','footer.show'],['s_guides','guides'],['s_footIcons','footer.icons'],['s_logo','logo'],['s_web','footer.web'],['s_ig','footer.ig'],['s_fb','footer.fb']];
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a[k],o);const setP=(o,p,v)=>{const ks=p.split('.');const l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
-function fmtBox(fk){const o=S.fmt[fk],F=FMT[fk],nm={s916:'9:16 story',s45:'4:5 carousel',a3:'A3 poster'}[fk];
+function fmtBox(fk){const o=S.fmt[fk],F=FMT[fk],nm={s916:'9:16 story',s45:'4:5 carousel',a3:'A3 poster',fb:'Facebook 2048×1080'}[fk];
   const box=document.createElement('div');box.className='fmtbox';const h=document.createElement('h4');h.textContent=nm;box.append(h);
   const changed=()=>{saveSettings();render()};
   const sel=(label,k,opts,tgt=o,rebuild=false)=>{const l=document.createElement('label');l.className='fld';l.textContent=label;const e=document.createElement('select');
@@ -616,7 +626,7 @@ function fmtBox(fk){const o=S.fmt[fk],F=FMT[fk],nm={s916:'9:16 story',s45:'4:5 c
   if(fk==='s45')grid.append(sel('Title on listing slides','innerHeader',[['auto','Auto (off with background)'],['on','On'],['off','Off']],S));
   box.append(grid);
   box.append(o.size==='auto'?num('Largest artist-name size','maxSize',4,60,.5,'pt'):num('Artist-name size','fixed',4,60,.5,'pt'));
-  box.append(num(fk==='s45'?'Most listing slides':'Most pages','maxPages',1,10,1,''));
+  if(!F.onePage)box.append(num(fk==='s45'?'Most listing slides':'Most pages','maxPages',1,10,1,''));else{const p=document.createElement('p');p.className='hint';p.textContent='Always one page: columns and text size adjust so every show fits.';box.append(p)}
   const bal=document.createElement('label');bal.className='chk';const bc=document.createElement('input');bc.type='checkbox';bc.checked=!!o.balance;bc.onchange=()=>{o.balance=bc.checked;changed()};bal.append(bc,' Even out columns');box.append(bal);
   const d1=document.createElement('details');d1.innerHTML='<summary>Listing area</summary>';const W=F.W,H=F.H;
   d1.append(num('Left margin','l',0,W/2-40,1,'pt'),num('Right margin','r',0,W/2-40,1,'pt'),num('Top margin','t',0,H/2,1,'pt'),num('Bottom margin','b',0,H/2,1,'pt'),num('Column gap','gut',0,120,.5,'pt'));
@@ -626,7 +636,7 @@ function fmtBox(fk){const o=S.fmt[fk],F=FMT[fk],nm={s916:'9:16 story',s45:'4:5 c
   rs.onclick=()=>{S.fmt[fk]=fmtDef(fk);changed();box.replaceWith(fmtBox(fk))};
   box.append(d1,d2,rs);return box}
 function syncLayoutUI(){for(const [id,p] of BIND){const el=$('#'+id),v=getP(S,p);if(el.type==='checkbox')el.checked=!!v;else el.value=v}
-  const fb=$('#fmtBoxes');fb.textContent='';for(const fk of['s916','s45','a3'])fb.append(fmtBox(fk));
+  const fb=$('#fmtBoxes');fb.textContent='';for(const fk of['s916','s45','a3','fb'])fb.append(fmtBox(fk));
   const cl=[['navy','Navy'],['red','Red'],['pink','Pink'],['cream','Date text'],['bg','Background']];
   $('#colours').innerHTML=cl.map(([k,l])=>`<label class="fld" style="justify-items:start">${l}<input type="color" data-c="${k}" value="${S.colors[k]}"></label>`).join('');
   $$('[data-c]').forEach(el=>el.oninput=()=>{S.colors[el.dataset.c]=el.value;saveSettings();render()})}
@@ -635,7 +645,7 @@ $('#resetLayout').onclick=()=>{const r=S.range;S=clone(DEF);S.range=r;syncLayout
 
 /* ---------- brand slots ---------- */
 const FONT_SLOTS=[['display','Title font','Garage Gothic Black'],['body','Dates and footer font','Gotham Medium'],['names','Artist names font','Gotham Ultra']];
-const BG_SLOTS=[['s916','9:16 background','plain colour'],['s45c','4:5 cover background','plain colour'],['s45i','4:5 listing slides background','plain colour'],['a3','A3 background','uses the 9:16 one']];
+const BG_SLOTS=[['s916','9:16 background','plain colour'],['s45c','4:5 cover background','plain colour'],['s45i','4:5 listing slides background','plain colour'],['a3','A3 background','uses the 9:16 one'],['fb','Facebook background (2048×1080)','uses the 9:16 side borders']];
 let ASSETS=null;
 function drawSlots(){const mk=(box,slots,kind,accept)=>{box.textContent='';for(const [k,label,hint] of slots){const cur=eff(kind,k);
   const d=document.createElement('div');d.className='slot';const info=document.createElement('div');const b=document.createElement('b');b.textContent=label;const s=document.createElement('span');
@@ -689,14 +699,14 @@ async function connect(){const C=window.claude;if(!C||!C.use){
       else if(first&&settingsDirty)saveSettings()},()=>{});
   db.doc('config/brand').onSnapshot(snap=>{if(snap.metadata.fromCache&&!ready.brand)return;ready.brand=true;if(snap.metadata.hasPendingWrites||Date.now()-lastBrandEdit<4000)return;
       const nb=snap.exists?snap.data():{fonts:{},bgs:{}};const old=JSON.stringify(strip(brand));const nbr={fonts:{...(nb.fonts||{})},bgs:{...(nb.bgs||{})}};
-      if(JSON.stringify(strip(nbr))===old)return;brand=nbr;cacheLocal();reloadFonts();Promise.all(['s916','s45c','s45i','a3'].map(loadBg)).then(()=>{drawSlots();render()})},()=>{})}
+      if(JSON.stringify(strip(nbr))===old)return;brand=nbr;cacheLocal();reloadFonts();Promise.all(['s916','s45c','s45i','a3','fb'].map(loadBg)).then(()=>{drawSlots();render()})},()=>{})}
 
 /* ---------- start ---------- */
 syncRangeUI();syncLayoutUI();drawSlots();drawList();sizeTable();
 renderAll();
 Promise.all([FONT.display(20),FONT.body(20),FONT.names(20)].map(f=>document.fonts.load(f).catch(()=>{}))).then(async()=>{
   await loadRepoBrand();if(STANDALONE)await localUrls();drawSlots();
-  await Promise.all(['s916','s45c','s45i','a3'].map(loadBg));await reloadFonts();
+  await Promise.all(['s916','s45c','s45i','a3','fb'].map(loadBg));await reloadFonts();
   resetMeasure();render()});
 document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{resetMeasure();render()});
 connect();
