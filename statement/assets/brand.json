@@ -1,0 +1,20 @@
+{
+  "fonts": {
+    "display": "",
+    "body": ""
+  },
+  "backgrounds": {
+    "light": {
+      "s45": "backgrounds/Light4x5.jpg",
+      "a3": "backgrounds/LightA3.jpg",
+      "s916": "backgrounds/Light9x16.jpg",
+      "fb": "backgrounds/LightFacebook.jpg"
+    },
+    "red": {
+      "s45": "backgrounds/Red4x5.jpg",
+      "a3": "backgrounds/RedA3.jpg",
+      "s916": "backgrounds/Red9x16.jpg",
+      "fb": "backgrounds/RedFacebook.jpg"
+    }
+  }
+}
