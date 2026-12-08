@@ -1,9 +1,9 @@
 {
   "backgrounds": {
-    "s916": "",
-    "s45c": "",
-    "s45i": "",
-    "a3": ""
+    "s916": "backgrounds/Listings9x16Background.jpg",
+    "s45c": "backgrounds/Listings4x5Background.jpg",
+    "s45i": "backgrounds/Listings4x5SlidesBackground.jpg",
+    "a3": "backgrounds/ListingsABackground.jpg"
   },
   "fonts": {
     "display": "",

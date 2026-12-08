@@ -11,15 +11,15 @@ Pick a month, week or custom date range, paste or import shows, and export a zip
 ## Using it
 
 1. **Shows tab**: paste shows one per line (`Sat 12 Dec - Slift`, `2026-12-15 | Peter Capaldi`, `17/12/26, Artist (sold out)`), import a CSV, or edit shows one by one.
-2. **Layout tab**: title and subtitle, columns, name size, page limits, footer and colours.
-3. **Brand tab**: fonts and background artwork (see below).
+2. **Layout tab**: title and subtitle, columns, text size, page limits, listing-area margins, title and footer position, footer and colours. Turn on **Show layout guides** to see the listing area on the previews.
+3. **Brand tab**: fonts and background artwork. Defaults are built in; upload a file to override it in your browser.
 4. **Export tab**: choose formats, resolution and file type, then **Download zip**.
 
 Shows and uploads are saved **in your own browser**. To hand a list to someone else, use **Export → Shows as CSV** and they import it on the Shows tab.
 
 ## Team defaults (backgrounds and fonts)
 
-Anything listed in `listings/assets/brand.json` loads for everyone who opens the page. Put files in `listings/assets/backgrounds/` or `listings/assets/fonts/` and give their paths relative to `assets/`:
+The flash-design backgrounds are included and load for everyone. Anything listed in `listings/assets/brand.json` is a team default. Put files in `listings/assets/backgrounds/` or `listings/assets/fonts/` and give their paths relative to `assets/`:
 
 ```json
 {
