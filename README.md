@@ -6,6 +6,7 @@ Small web tools for Thekla, Bristol.
 | --- | --- |
 | [Statements](statement/) | Notices for cancelled, postponed or rescheduled shows: header and statement on flash-art or plain backgrounds, as 4:5, A3, 9:16 and Facebook 2048×1080. See [statement/README.md](statement/README.md). |
 | [Set times](settimes/) | Set-times graphics with doors, band names or logos, and curfew: 9:16 story, A3 poster and Facebook 2048×1080. See [settimes/README.md](settimes/README.md). |
+| [Club listings](club/) | Club-night listings on the Thekla Club template: A3, 4:5, 9:16 and Facebook 2048×1080, with QR codes, LOW TIX / SOLD OUT stickers and background colour shifts. See [club/README.md](club/README.md). |
 | [Listings maker](listings/) | Gig-listings graphics from a list of shows: 9:16 story, 4:5 carousel, A3 poster and Facebook 2048×1080, exported at 72 and 300 DPI. See [listings/README.md](listings/README.md). |
 
 Hosted with GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root).

@@ -1,0 +1,12 @@
+{
+  "fonts": {
+    "bold": "",
+    "ultra": ""
+  },
+  "backgrounds": {
+    "a3": "backgrounds/ClubA3.jpg",
+    "s45": "backgrounds/Club4x5.jpg",
+    "s916": "backgrounds/Club9x16.jpg",
+    "fb": "backgrounds/ClubFacebook.jpg"
+  }
+}
