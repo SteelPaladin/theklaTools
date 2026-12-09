@@ -4,6 +4,7 @@ Small web tools for Thekla, Bristol.
 
 | Tool | What it does |
 | --- | --- |
+| [Stage times](stagetimes/) | The plain A4 timings sheet for bands and crew (load in, soundchecks, doors, sets, stage clear, curfew), with an optional band logo and clash checks. |
 | [Statements](statement/) | Notices for cancelled, postponed or rescheduled shows: header and statement on flash-art or plain backgrounds, as 4:5, A3, 9:16 and Facebook 2048×1080. See [statement/README.md](statement/README.md). |
 | [Just announced](announced/) | Newly announced gigs with per-show on-sale dates, pre-sales, tags and a caption (4:5, 9:16, Facebook). See [announced/README.md](announced/README.md). |
 | [Brand guidelines](brand/) | Thekla's colours, fonts, logo, flash art, layout and copy rules, plus the Pressure and Pop Confessional club nights. |
