@@ -1,0 +1,16 @@
+/* Thekla branding layer: fonts and header only; nothing here changes how the tools work */
+@font-face{font-family:"Garage";src:local("GarageGothic-Black"),local("Garage Gothic Black"),local("GarageGothic Black");font-weight:100 900}
+:root{--display:"GarageLoaded","Garage",Oswald,Impact,sans-serif}
+h1,h2,h3,h4,.tabs button,.fmtbox h4,.fmtbox summary{font-family:var(--display)!important;font-weight:700!important;letter-spacing:.015em!important}
+.brandbar{position:relative;background:var(--band,url(band-red.jpg)) center/cover no-repeat!important;border-bottom:0!important;padding:20px 20px 16px!important;min-height:92px;isolation:isolate}
+.brandbar::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,20,28,.88) 0%,rgba(0,20,28,.62) 55%,rgba(0,20,28,.15) 100%);z-index:-1}
+.brandbar h1{font-size:36px!important;line-height:.9!important;color:#fff!important;text-transform:uppercase}
+.brandbar p{color:#f1dede!important;font-size:12.5px!important}
+.brandbar svg path{fill:#fff}
+.brandbar .home{margin-left:auto;align-self:flex-start;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:4px 10px;white-space:nowrap}
+.brandbar .home:hover{background:rgba(255,255,255,.14)}
+.tabs button{font-size:20px!important}
+.panel h3{font-size:22px!important;line-height:1!important}
+.fmtbox h4{font-size:19px!important}
+.fmt h2{font-size:34px!important;line-height:.95!important}
+.fmtbox summary{font-size:17px!important;text-transform:uppercase}
