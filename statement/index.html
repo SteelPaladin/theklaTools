@@ -118,9 +118,9 @@ button,input,select,textarea{font:inherit;color:inherit}
       <label class="fld">Instagram<input id="s_ig"></label>
       <label class="fld">Facebook / X<input id="s_fb"></label>
     </div>
-    <h3>Fonts</h3>
-    <p class="hint" id="fontHint"></p>
-    <div id="fontSlots"></div>
+    <h3 hidden>Fonts</h3>
+    <p class="hint" id="fontHint" hidden></p>
+    <div id="fontSlots" hidden></div>
     <h3>Custom backgrounds</h3>
     <p class="hint">Used when the background is set to “Your image”.</p>
     <div id="bgSlots"></div>
@@ -226,7 +226,7 @@ async function idbDel(k){try{const d=await idbOpen('thekla-statement');d.transac
 
 /* ---------- fonts ---------- */
 let FAM={display:'TNoD',body:'TNoB'};
-const FONT={display:s=>`700 ${s}px ${FAM.display}, Oswald, Impact, sans-serif`,body:s=>`500 ${s}px ${FAM.body}, Montserrat, sans-serif`};
+let W={};const FONT={display:s=>`${W.display||700} ${s}px ${FAM.display}, Oswald, Impact, sans-serif`,body:s=>`${W.body||500} ${s}px ${FAM.body}, Montserrat, sans-serif`};
 const mc=document.createElement('canvas').getContext('2d');const LS='letterSpacing' in mc;
 let MC=new Map(),CAP={};
 function m100(fk,t){const k=fk+'|'+t;let v=MC.get(k);if(v===undefined){mc.font=FONT[fk](100);if(LS)mc.letterSpacing='0px';v=mc.measureText(t).width;MC.set(k,v)}return v}
@@ -238,10 +238,11 @@ function txt(ctx,str,x,y,fk,s,tr,color,align){ctx.font=FONT[fk](s);ctx.fillStyle
 let DEFAULTS={fonts:{},bgs:{}},CUSTOM={fonts:{},bgs:{}},SHARED={fonts:{}};
 let FACES=[],fontChain=Promise.resolve(),gen=0;
 const fontSrc=k=>CUSTOM.fonts[k]||DEFAULTS.fonts[k]||SHARED.fonts[k];
+addEventListener('thekla-kit',()=>reloadFonts());
 function reloadFonts(){fontChain=fontChain.then(async()=>{const g=++gen,nf={},faces=[];
   for(const k of['display','body']){nf[k]='TNo'+k+g;const src=fontSrc(k);if(!src)continue;
     try{const buf=src.blob?await src.blob.arrayBuffer():await(await fetch(src.url)).arrayBuffer();const f=new FontFace('T'+k+g,buf,{weight:'100 900'});await f.load();document.fonts.add(f);faces.push(f);nf[k]='T'+k+g}catch(e){status(`Couldn't read the ${k==='display'?'Garage Gothic':'Gotham Medium'} font file.`)}}
-  for(const f of FACES)document.fonts.delete(f);FACES=faces;FAM=nf;MC=new Map();CAP={};render()}).catch(()=>{});return fontChain}
+  for(const f of FACES)document.fonts.delete(f);FACES=faces;W={};if(window.TheklaKit)TheklaKit.fill(nf,W);FAM=nf;MC=new Map();CAP={};render()}).catch(()=>{});return fontChain}
 
 /* ---------- backgrounds ---------- */
 const BG={};const bgKey=(th,fk)=>th+'/'+fk;

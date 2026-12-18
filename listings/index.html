@@ -159,9 +159,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   </section>
 
   <section class="panel" data-panel="brand" hidden>
-    <h3>Fonts</h3>
-    <p class="hint">The template’s fonts are built in. Upload a font file (.otf, .ttf, .woff2) to use something else.</p>
-    <div id="fontSlots"></div>
+    <h3 hidden>Fonts</h3>
+    <p class="hint" hidden>The template’s fonts are built in.</p>
+    <div id="fontSlots" hidden></div>
     <h3>Backgrounds</h3>
     <p class="hint">The flash-design borders are built in. Upload an image to use a different one; “Use default” switches back.</p>
     <div id="bgSlots"></div>
@@ -288,7 +288,7 @@ try{const c=JSON.parse(localStorage.getItem(LKEY)||'null');if(c){S=deepMerge(clo
 
 /* ---------- fonts and measuring ---------- */
 let FAM={display:'TNoDisplay',body:'TNoBody',names:'TNoNames'};
-const FONT={display:s=>`700 ${s}px ${FAM.display}, Oswald, Impact, sans-serif`,body:s=>`500 ${s}px ${FAM.body}, Montserrat, sans-serif`,names:s=>`800 ${s}px ${FAM.names}, ${FAM.body}, Montserrat, sans-serif`};
+let W={};const FONT={display:s=>`${W.display||700} ${s}px ${FAM.display}, Oswald, Impact, sans-serif`,body:s=>`${W.body||500} ${s}px ${FAM.body}, Montserrat, sans-serif`,names:s=>`${W.names||800} ${s}px ${FAM.names}, ${FAM.body}, Montserrat, sans-serif`};
 const mc=document.createElement('canvas').getContext('2d');
 const LS='letterSpacing' in mc;
 let MCACHE=new Map(), CAP={};
@@ -303,11 +303,12 @@ function txt(ctx,str,x,y,fk,s,tr,color,align){
   else for(const ch of str){ctx.fillText(ch,sx,y);sx+=ctx.measureText(ch).width+tr*s}
   return w}
 let FACES=[],fontChain=Promise.resolve(),fontGen=0;
+addEventListener('thekla-kit',()=>reloadFonts());
 function reloadFonts(){fontChain=fontChain.then(async()=>{const g=++fontGen,nf={},faces=[];
   for(const slot of['display','body','names']){const b=eff('fonts',slot);nf[slot]='TNo'+slot+g;
     if(b&&b.url){try{const buf=await(await fetch(b.url)).arrayBuffer();const name='T'+slot+g;const f=new FontFace(name,buf,{weight:'100 900'});await f.load();document.fonts.add(f);faces.push(f);nf[slot]=name}
       catch(e){note(`Couldn't read the ${slot==='display'?'title':slot==='body'?'dates':'artist names'} font file.`)}}}
-  for(const f of FACES)document.fonts.delete(f);FACES=faces;FAM=nf;resetMeasure();render()}).catch(()=>{});return fontChain}
+  for(const f of FACES)document.fonts.delete(f);FACES=faces;W={};if(window.TheklaKit)TheklaKit.fill(nf,W);FAM=nf;resetMeasure();render()}).catch(()=>{});return fontChain}
 
 /* ---------- images ---------- */
 const BGIMG={};

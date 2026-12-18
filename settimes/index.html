@@ -129,9 +129,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   </section>
 
   <section class="panel" data-panel="brand" hidden>
-    <h3>Fonts</h3>
-    <p class="hint" id="fontHint"></p>
-    <div id="fontSlots"></div>
+    <h3 hidden>Fonts</h3>
+    <p class="hint" id="fontHint" hidden></p>
+    <div id="fontSlots" hidden></div>
     <h3>Backgrounds</h3>
     <p class="hint">The red flash-art backgrounds are built in. Upload an image to use a different one; “Use default” switches back.</p>
     <div id="bgSlots"></div>
@@ -218,7 +218,7 @@ async function idbDel(k){try{const d=await idbOpen('thekla-settimes');d.transact
 
 /* ---------- fonts ---------- */
 let FAM={ultra:'TNoUltra',medium:'TNoMedium'};
-const FONT={ultra:s=>`900 ${s}px ${FAM.ultra}, Montserrat, sans-serif`,medium:s=>`500 ${s}px ${FAM.medium}, Montserrat, sans-serif`};
+let W={};const FONT={ultra:s=>`${W.ultra||900} ${s}px ${FAM.ultra}, Montserrat, sans-serif`,medium:s=>`${W.medium||500} ${s}px ${FAM.medium}, Montserrat, sans-serif`};
 const mc=document.createElement('canvas').getContext('2d');const LS='letterSpacing' in mc;
 let MC=new Map(),CAP={};
 function m100(fk,t){const k=fk+'|'+t;let v=MC.get(k);if(v===undefined){mc.font=FONT[fk](100);if(LS)mc.letterSpacing='0px';v=mc.measureText(t).width;MC.set(k,v)}return v}
@@ -230,10 +230,11 @@ function txt(ctx,str,x,y,fk,s,tr,color,align){ctx.font=FONT[fk](s);ctx.fillStyle
 let DEFAULTS={fonts:{},bgs:{}},CUSTOM={fonts:{},bgs:{}},SHARED={fonts:{}};
 let FACES=[],fontChain=Promise.resolve(),gen=0;
 const fontSrc=k=>CUSTOM.fonts[k]||DEFAULTS.fonts[k]||SHARED.fonts[k];
+addEventListener('thekla-kit',()=>reloadFonts());
 function reloadFonts(){fontChain=fontChain.then(async()=>{const g=++gen,nf={},faces=[];
   for(const k of['ultra','medium']){nf[k]='TNo'+k+g;const src=fontSrc(k);if(!src)continue;
     try{const buf=src.blob?await src.blob.arrayBuffer():await(await fetch(src.url)).arrayBuffer();const f=new FontFace('T'+k+g,buf,{weight:'100 900'});await f.load();document.fonts.add(f);faces.push(f);nf[k]='T'+k+g}catch(e){status(`Couldn't read the ${k==='ultra'?'Gotham Ultra':'Gotham Medium'} font file.`)}}
-  for(const f of FACES)document.fonts.delete(f);FACES=faces;FAM=nf;MC=new Map();CAP={};render()}).catch(()=>{});return fontChain}
+  for(const f of FACES)document.fonts.delete(f);FACES=faces;W={};if(window.TheklaKit)TheklaKit.fill(nf,W);FAM=nf;MC=new Map();CAP={};render()}).catch(()=>{});return fontChain}
 
 /* ---------- backgrounds and logos ---------- */
 const BG={};

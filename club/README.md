@@ -33,4 +33,4 @@ Nights and settings are saved in your browser.
 - `assets/backgrounds/`: the gradient and grid composited from the PSD for each artboard. The Facebook one is cropped from the A3 artwork.
 - `assets/parts/`: the title, stickers, club logo, compass, address block, Fatsoma logo and template QR, extracted from the PSD.
 - The title is artwork, because THEGLITCH isn't needed for editable text.
-- Gotham Bold (dates and web address) and Gotham Ultra (everything else) are commercial fonts and are **not** in this public repo. Upload them once on the Look tab. Fonts already uploaded in the listings maker are used automatically, with Gotham Medium standing in for Bold until Bold is uploaded.
+- Fonts load automatically from Thekla’s Adobe Fonts web project (`use.typekit.net/bzx4iqd.css`); nothing needs uploading.

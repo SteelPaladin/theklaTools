@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thekla Brand Guidelines</title>
 <meta name="claude:search" content="Brand guidelines for a Bristol music venue on a boat: its colours with hex codes to copy, its three typefaces and how to set them, logo and flash-art border rules, post layouts and copy style. Includes sections on its Thursday indie night and Saturday pop night with their own palettes, type and imagery. A style guide or brand book page in navy, red and cream.">
+<link rel="stylesheet" href="https://use.typekit.net/bzx4iqd.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;900&family=Oswald:wght@700&display=swap">
 <style>
 /* VOICE: the venue talking to its own team, short and loud, like a backstage notice.
@@ -12,11 +13,11 @@
    PICTURE: the anchor on navy with the flash strips framing every band.
    COLOUR and TYPE: navy #001E28, red #BD1212, cream #F4F1E8; Garage Gothic heads, Gotham Ultra names, Gotham Medium detail.
    LAYOUT: full-width bands, content to 1180px, flash strips as page edges. */
-:root{color-scheme:light dark;--navy:#001E28;--red:#BD1212;--pink:#E52342;--cream:#F4F1E8;--off:#F7F7F7;--bg:light-dark(#F7F7F7,#00141b);--card:light-dark(#fff,#022a37);--ink:light-dark(#001E28,#F4F1E8);--mute:light-dark(#4a5d63,#a9bcc0);--line:light-dark(#d9dcd8,#1d4552);--head:'Garage',Oswald,Impact,sans-serif;--ultra:'GUltra',Montserrat,sans-serif;--med:'GMed',Montserrat,sans-serif}
+:root{color-scheme:light dark;--navy:#001E28;--red:#BD1212;--pink:#E52342;--cream:#F4F1E8;--off:#F7F7F7;--bg:light-dark(#F7F7F7,#00141b);--card:light-dark(#fff,#022a37);--ink:light-dark(#001E28,#F4F1E8);--mute:light-dark(#4a5d63,#a9bcc0);--line:light-dark(#d9dcd8,#1d4552);--head:'Garage','garage-gothic',Oswald,Impact,sans-serif;--ultra:'GUltra',gotham,Montserrat,sans-serif;--med:'GMed',gotham,Montserrat,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--med);overflow-x:clip}
-h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--head);font-weight:800;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
 h2{font-size:clamp(40px,6vw,72px)}h3{font-size:30px;margin-top:6px}
 p{max-width:68ch;margin:.5em 0}
 .band{padding:clamp(40px,6vw,88px) max(5vw,20px);position:relative}
@@ -45,7 +46,7 @@ a{color:inherit}
 .hero .sub{font-family:var(--med);letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:#c9d6d9;margin:0}
 .hero .pill{background:var(--red);color:var(--cream);font:500 15px/1 var(--med);letter-spacing:.06em;padding:10px 14px;text-transform:uppercase}
 .nav{position:sticky;top:0;z-index:5;background:var(--red);display:flex;gap:4px 22px;flex-wrap:wrap;justify-content:center;padding:12px 16px}
-.nav a{font:700 20px/1.2 var(--head);text-transform:uppercase;color:#fff;text-decoration:none;padding:6px 2px;letter-spacing:.03em}
+.nav a{font:800 20px/1.2 var(--head);text-transform:uppercase;color:#fff;text-decoration:none;padding:6px 2px;letter-spacing:.03em}
 .nav a:hover{color:var(--navy)}
 @media(max-width:900px){.nav{position:static}}
 </style>
@@ -65,7 +66,7 @@ a{color:inherit}
 .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .rules li{background:var(--card);border:2px solid var(--navy);padding:14px 16px;box-shadow:6px 6px 0 var(--red)}
-.rules b{font:700 22px/1 var(--head);text-transform:uppercase;display:block;margin-bottom:4px}
+.rules b{font:800 22px/1 var(--head);text-transform:uppercase;display:block;margin-bottom:4px}
 :root[data-theme=dark] .rules li{border-color:var(--cream)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rules li{border-color:var(--cream)}}
 @media(max-width:800px){.intro{grid-template-columns:1fr}}
@@ -89,7 +90,7 @@ a{color:inherit}
 .sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
 .chip{display:flex;flex-direction:column;justify-content:flex-start;border:0;padding:0;text-align:left;cursor:pointer;background:none;color:inherit;font:inherit}
 .chip i{display:block;aspect-ratio:1/1.1;border:1px solid var(--line);position:relative}
-.chip i span{position:absolute;left:12px;bottom:10px;font:700 26px/1 var(--head);text-transform:uppercase}
+.chip i span{position:absolute;left:12px;bottom:10px;font:800 26px/1 var(--head);text-transform:uppercase}
 .chip b{display:block;font:500 14px/1.4 var(--med);margin-top:8px;letter-spacing:.04em}
 .chip small{display:block;color:var(--mute);font-size:13px;line-height:1.45}
 .chip:hover i{outline:3px solid var(--red);outline-offset:2px}
@@ -97,7 +98,7 @@ a{color:inherit}
 .ratio div{display:grid;place-items:center;font:500 12px var(--med);letter-spacing:.05em}
 .pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
 .pair{padding:18px 16px;min-height:120px;display:grid;align-content:space-between;gap:10px}
-.pair strong{font:700 34px/1 var(--head);text-transform:uppercase}
+.pair strong{font:800 34px/1 var(--head);text-transform:uppercase}
 .pair em{font:500 12.5px/1.3 var(--med);font-style:normal;letter-spacing:.05em;text-transform:uppercase}
 .toast{font-size:13px;color:var(--red);min-height:20px;margin-top:8px}
 @media(max-width:900px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -142,14 +143,14 @@ a{color:inherit}
     <div class="spec"><div class="big" style="font-family:var(--med);font-size:clamp(26px,3.6vw,46px);letter-spacing:.06em">FRI.13.MAR.27 · £15 ADV</div><dl><dt>Face</dt><dd>Gotham Medium</dd><dt>Use</dt><dd>Dates, prices, ages, times, paragraphs, footer</dd><dt>Tracking</dt><dd>+40 to +60</dd><dt>Size</dt><dd>40–50% of the name size</dd></dl></div>
   </div>
   <div class="scale" aria-label="Type scale relative to the artist name">
-    <div><span>Heading · 4×</span><b style="font:700 56px/1 var(--head)">WHAT’S ON</b></div>
+    <div><span>Heading · 4×</span><b style="font:800 56px/1 var(--head)">WHAT’S ON</b></div>
     <div><span>Name · 1×</span><b style="font:900 30px/1 var(--ultra)">THE BLACK QUEEN</b></div>
-    <div><span>Bar · 0.56×</span><b style="font:700 19px/1 var(--head);letter-spacing:.04em;background:var(--navy);color:var(--cream);padding:7px 10px">ON SALE FRI 12 DEC 10AM</b></div>
+    <div><span>Bar · 0.56×</span><b style="font:800 19px/1 var(--head);letter-spacing:.04em;background:var(--navy);color:var(--cream);padding:7px 10px">ON SALE FRI 12 DEC 10AM</b></div>
     <div><span>Support · 0.52×</span><b style="font:900 16px/1 var(--ultra)">+ SPECIAL GUESTS</b></div>
     <div><span>Date pill · 0.5×</span><b style="font:500 15px/1 var(--med);letter-spacing:.06em;background:var(--red);color:var(--cream);padding:6px 9px">SUN.14.MAR.27</b></div>
     <div><span>Details · 0.42×</span><b style="font:500 13px/1 var(--med);letter-spacing:.05em;color:var(--mute)">£16.50 ADV · 14+ · DOORS 7PM</b></div>
   </div>
-  <p style="margin-top:16px">Garage Gothic and Gotham are licensed fonts: keep them off public sites and shared drives. When they can’t be used (emails, quick web pages), use Oswald Bold for Garage and Montserrat Black or Medium for Gotham.</p>
+  <p style="margin-top:16px">Garage Gothic and Gotham are licensed fonts. On the web, load them from Thekla’s Adobe Fonts web project (<code>use.typekit.net/bzx4iqd.css</code>; families <code>garage-gothic</code> and <code>gotham</code>) rather than copying font files. Where they can’t be used (emails), use Oswald Bold for Garage and Montserrat Black or Medium for Gotham.</p>
 </div></section>
 
 <style>
@@ -223,7 +224,7 @@ a{color:inherit}
 .comp .demo{min-height:90px;display:grid;place-items:center;background:#F7F7F7;padding:14px}
 table{border-collapse:collapse;width:100%;margin-top:26px;font-size:15px}
 th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font:700 18px var(--head);text-transform:uppercase;letter-spacing:.03em}
+th{font:800 18px var(--head);text-transform:uppercase;letter-spacing:.03em}
 td.n{white-space:nowrap}
 @media(max-width:860px){.comps{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}}
@@ -233,8 +234,8 @@ td.n{white-space:nowrap}
   <p class="lede">Every post is built from the same few parts: a heading at the top, the listing in the clear middle, the footer lockup at the bottom.</p>
   <div class="comps">
     <div class="comp"><div class="demo"><span style="font:500 15px/1 var(--med);letter-spacing:.06em;background:var(--red);color:var(--cream);padding:7px 10px">FRI.13.MAR.27</span></div><h3>Date pill</h3><p>Red box, cream Gotham Medium. Day, date, month and year joined by full stops. Status tags (EXTRA DATE, LOW TIX) use the same shape in navy.</p></div>
-    <div class="comp"><div class="demo"><span style="font:700 22px/1 var(--head);letter-spacing:.04em;background:var(--navy);color:var(--cream);padding:9px 14px">ON SALE FRI 12 DEC 10AM</span></div><h3>On-sale bar</h3><p>Navy box, Garage Gothic. Day, date and time; it becomes ON SALE NOW once tickets are live. Pre-sale lines sit under it, smaller and red.</p></div>
-    <div class="comp"><div class="demo"><span style="font:700 20px/1 var(--head);letter-spacing:.04em;background:#E52342;color:#fff;padding:8px 12px;transform:rotate(-6deg)">SOLD OUT</span></div><h3>Stickers</h3><p>Warnings (SOLD OUT, LOW TIX, NEW) are small boxes knocked a few degrees off straight, the one place the grid is allowed to break.</p></div>
+    <div class="comp"><div class="demo"><span style="font:800 22px/1 var(--head);letter-spacing:.04em;background:var(--navy);color:var(--cream);padding:9px 14px">ON SALE FRI 12 DEC 10AM</span></div><h3>On-sale bar</h3><p>Navy box, Garage Gothic. Day, date and time; it becomes ON SALE NOW once tickets are live. Pre-sale lines sit under it, smaller and red.</p></div>
+    <div class="comp"><div class="demo"><span style="font:800 20px/1 var(--head);letter-spacing:.04em;background:#E52342;color:#fff;padding:8px 12px;transform:rotate(-6deg)">SOLD OUT</span></div><h3>Stickers</h3><p>Warnings (SOLD OUT, LOW TIX, NEW) are small boxes knocked a few degrees off straight, the one place the grid is allowed to break.</p></div>
   </div>
   <table class="stack">
     <thead><tr><th>Format</th><th>Size</th><th>Notes</th></tr></thead>
@@ -251,7 +252,7 @@ td.n{white-space:nowrap}
 .copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
 .say{padding:20px 22px;border:2px solid var(--navy);display:grid;gap:6px}
 .say.no{border-color:var(--line);opacity:.85}
-.say b{font:700 22px/1 var(--head);text-transform:uppercase}
+.say b{font:800 22px/1 var(--head);text-transform:uppercase}
 .say code{font:500 15px/1.5 var(--med);letter-spacing:.04em}
 @media(max-width:700px){.copy{grid-template-columns:1fr}}
 </style>
@@ -271,7 +272,7 @@ td.n{white-space:nowrap}
 .night{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:26px;align-items:start}
 .night .poster{width:100%;display:block;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.meta span{font:700 17px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;padding:8px 11px}
+.meta span{font:800 17px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;padding:8px 11px}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0 4px}
 .pal button{display:flex;flex-direction:column;justify-content:flex-start;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .pal i{display:block;height:58px;border:1px solid rgba(255,255,255,.15)}
@@ -349,7 +350,7 @@ td.n{white-space:nowrap}
 .foot{background:var(--red);color:#fff;text-align:center;display:grid;justify-items:center;gap:14px}
 .foot svg.a{width:90px;height:78px;fill:#fff}
 .foot p{margin:0;font:500 14px/1.6 var(--med);letter-spacing:.05em;text-transform:uppercase}
-.foot a{font:700 24px/1 var(--head);text-transform:uppercase;letter-spacing:.03em;background:var(--navy);color:var(--cream);padding:12px 18px;text-decoration:none}
+.foot a{font:800 24px/1 var(--head);text-transform:uppercase;letter-spacing:.03em;background:var(--navy);color:var(--cream);padding:12px 18px;text-decoration:none}
 </style>
 <footer class="band foot">
   <svg class="a" aria-hidden="true"><use href="#anchor"/></svg>
@@ -369,17 +370,6 @@ for(const el of document.querySelectorAll('[data-pal]'))el.innerHTML=NIGHT[el.da
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-hex]');if(!b)return;const h=b.dataset.hex;let ok=true;try{await navigator.clipboard.writeText(h)}catch(err){ok=false}
   const msg=ok?`Copied ${h}`:`${h} (copy it from here)`;if(b.closest('#colour'))toast.textContent=msg;else{const s=b.querySelector('small');const old=s.dataset.o||s.textContent;s.dataset.o=old;s.textContent=msg;setTimeout(()=>s.textContent=old,1600)}});
 }
-</script>
-<script>
-/* Licensed fonts aren't stored in this public repo: use the ones uploaded in any Thekla tool in this browser. */
-(async()=>{if(!window.indexedDB)return;
-  const get=(db,key)=>new Promise(res=>{const r=indexedDB.open(db,1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onerror=()=>res(null);
-    r.onsuccess=()=>{try{const q=r.result.transaction('files').objectStore('files').get(key);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}}});
-  const DBS=['thekla-listings','thekla-club','thekla-week','thekla-announce','thekla-statement','thekla-settimes','thekla-qr'];
-  for(const [fam,keys] of [['Garage',['fonts/display']],['GUltra',['fonts/names','fonts/ultra']],['GMed',['fonts/body']]]){
-    let bl=null;for(const db of DBS){for(const k of keys){bl=await get(db,k);if(bl)break}if(bl)break}
-    if(bl)try{const f=new FontFace(fam,await bl.arrayBuffer(),{weight:'100 900'});await f.load();document.fonts.add(f)}catch(e){}}
-})();
 </script>
 </body>
 </html>

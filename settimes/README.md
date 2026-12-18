@@ -24,4 +24,4 @@ The red flash-art backgrounds are in `assets/backgrounds/`:
 - The 9:16 one is the template's background with the baked-in heading and logo removed, because these are now drawn by the tool at any size.
 - The A3 and Facebook versions are generated from it. Replace them with designed artwork by updating `assets/brand.json`, or upload one per browser on the Brand tab.
 
-Gotham Ultra and Gotham Medium are commercial fonts and are **not** in this public repo. Upload them once on the Brand tab. Fonts already uploaded in the listings maker in the same browser are used automatically.
+Fonts load automatically from Thekla’s Adobe Fonts web project (`use.typekit.net/bzx4iqd.css`); nothing needs uploading.

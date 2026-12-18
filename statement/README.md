@@ -27,4 +27,4 @@ Text, colours and settings are saved in your browser.
 
 ## Fonts
 
-Garage Gothic Black and Gotham Medium are commercial fonts and are **not** in this public repo. Upload them once on the Look tab. Fonts already uploaded in the listings maker in the same browser are used automatically.
+Garage Gothic and Gotham load automatically from Thekla’s Adobe Fonts web project (`use.typekit.net/bzx4iqd.css`). No font files are stored in this repo and nothing needs uploading.

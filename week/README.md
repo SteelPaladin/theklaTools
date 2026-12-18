@@ -23,4 +23,4 @@ Events and settings are saved in your browser.
 
 ## Fonts
 
-Garage Gothic (heading and days), Gotham Ultra (names) and Gotham Medium (tags, times, footer) are commercial fonts and are **not** in this public repo. Upload them once in the tool, or they are picked up from the listings maker in the same browser.
+Garage Gothic and Gotham load automatically from Thekla’s Adobe Fonts web project (`use.typekit.net/bzx4iqd.css`). No font files are stored in this repo and nothing needs uploading.

@@ -95,9 +95,9 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="row"><input id="saveName" placeholder="Name, e.g. Club tickets" style="flex:1;width:auto"><button class="btn sm" id="saveBtn">Save</button></div>
     <div class="saved" id="savedList"></div>
 
-    <h3>Fonts</h3>
-    <p class="hint" id="fontHint"></p>
-    <div id="fontSlots"></div>
+    <h3 hidden>Fonts</h3>
+    <p class="hint" id="fontHint" hidden></p>
+    <div id="fontSlots" hidden></div>
   </section>
   <div class="status" id="status">Saved in this browser.</div>
 </aside>
@@ -184,16 +184,17 @@ for(const [k,l] of KINDS){const b=document.createElement('button');b.textContent
 
 /* ---------- fonts ---------- */
 let FAM={ultra:'TNoU',display:'TNoD'};
-const FONT={ultra:s=>`900 ${s}px ${FAM.ultra}, Montserrat, sans-serif`,display:s=>`700 ${s}px ${FAM.display}, Oswald, Impact, sans-serif`};
+let W={};const FONT={ultra:s=>`${W.ultra||900} ${s}px ${FAM.ultra}, Montserrat, sans-serif`,display:s=>`${W.display||700} ${s}px ${FAM.display}, Oswald, Impact, sans-serif`};
 const idbOpen=n=>new Promise((res,rej)=>{const r=indexedDB.open(n,1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function idbPut(k,v){const d=await idbOpen('thekla-qr');return new Promise((res,rej)=>{const t=d.transaction('files','readwrite');t.objectStore('files').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 async function idbGet(k,n='thekla-qr'){try{const d=await idbOpen(n);return await new Promise((res,rej)=>{const q=d.transaction('files').objectStore('files').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return undefined}}
 async function idbDel(k){try{const d=await idbOpen('thekla-qr');d.transaction('files','readwrite').objectStore('files').delete(k)}catch(e){}}
 let DEFAULTS={},CUSTOM={},SHARED={},FACES=[],fontChain=Promise.resolve(),gen=0;
 const fontSrc=k=>CUSTOM[k]||DEFAULTS[k]||SHARED[k];
+addEventListener('thekla-kit',()=>reloadFonts());
 function reloadFonts(){fontChain=fontChain.then(async()=>{const g=++gen,nf={},faces=[];for(const k of['ultra','display']){nf[k]='TNo'+k+g;const src=fontSrc(k);if(!src)continue;
     try{const buf=src.blob?await src.blob.arrayBuffer():await(await fetch(src.url)).arrayBuffer();const f=new FontFace('T'+k+g,buf,{weight:'100 900'});await f.load();document.fonts.add(f);faces.push(f);nf[k]='T'+k+g}catch(e){}}
-  for(const f of FACES)document.fonts.delete(f);FACES=faces;FAM=nf;render()}).catch(()=>{});return fontChain}
+  for(const f of FACES)document.fonts.delete(f);FACES=faces;W={};if(window.TheklaKit)TheklaKit.fill(nf,W);FAM=nf;render()}).catch(()=>{});return fontChain}
 function drawFontSlots(){const box=$('#fontSlots');box.textContent='';for(const [k,l,w] of [['ultra','Caption (Gotham)','Gotham Ultra'],['display','Caption (Garage Gothic)','Garage Gothic Black']]){
   const cur=CUSTOM[k],def=DEFAULTS[k]||SHARED[k];const d=document.createElement('div');d.className='row';d.style.cssText='justify-content:space-between;background:var(--field);border:1px solid var(--fieldLine);border-radius:8px;padding:8px 10px;margin-top:6px';
   const t=document.createElement('div');t.innerHTML='<b style="font-size:14px;display:block"></b><span style="font-size:12px;color:var(--sideMute)"></span>';t.firstChild.textContent=l;t.lastChild.textContent=cur?'Custom: '+cur.name:def?(DEFAULTS[k]?'Default: ':'From the other tools: ')+def.name:'Not set · upload '+w;

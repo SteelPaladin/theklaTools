@@ -110,7 +110,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <h3>Tickets QR code</h3>
     <label class="fld">Ticket link<input id="s_qrUrl" placeholder="https://theklabristol.co.uk"></label>
     <p class="hint">Turn the code on for each format on the Layout tab (on for Facebook by default). Stories and posts are seen on phones, where a code can’t be scanned.</p>
-    <h3>Fonts</h3><p class="hint" id="fontHint"></p><div id="fontSlots"></div>
+    <h3 hidden>Fonts</h3><p class="hint" id="fontHint" hidden></p><div id="fontSlots" hidden></div>
   </section>
 
   <section class="panel" data-panel="layout" hidden>
@@ -211,7 +211,7 @@ async function idbPut(k,v){const d=await idbOpen('thekla-announce');return new P
 async function idbGet(k,n='thekla-announce'){try{const d=await idbOpen(n);return await new Promise((res,rej)=>{const q=d.transaction('files').objectStore('files').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return undefined}}
 async function idbDel(k){try{const d=await idbOpen('thekla-announce');d.transaction('files','readwrite').objectStore('files').delete(k)}catch(e){}}
 let FAM={display:'TNoD',ultra:'TNoU',body:'TNoB'};
-const FONT={display:s=>`700 ${s}px ${FAM.display}, Oswald, Impact, sans-serif`,ultra:s=>`900 ${s}px ${FAM.ultra}, Montserrat, sans-serif`,body:s=>`500 ${s}px ${FAM.body}, Montserrat, sans-serif`};
+let W={};const FONT={display:s=>`${W.display||700} ${s}px ${FAM.display}, Oswald, Impact, sans-serif`,ultra:s=>`${W.ultra||900} ${s}px ${FAM.ultra}, Montserrat, sans-serif`,body:s=>`${W.body||500} ${s}px ${FAM.body}, Montserrat, sans-serif`};
 const mc=document.createElement('canvas').getContext('2d');const LS='letterSpacing' in mc;
 let MC=new Map(),CAP={};
 function m100(fk,t){const k=fk+'|'+t;let v=MC.get(k);if(v===undefined){mc.font=FONT[fk](100);if(LS)mc.letterSpacing='0px';v=mc.measureText(t).width;MC.set(k,v)}return v}
@@ -221,9 +221,10 @@ function txt(ctx,str,x,y,fk,s,tr,color,align){ctx.font=FONT[fk](s);ctx.fillStyle
   if(LS){ctx.letterSpacing=(tr*s)+'px';ctx.fillText(str,sx,y);ctx.letterSpacing='0px'}else for(const ch of str){ctx.fillText(ch,sx,y);sx+=ctx.measureText(ch).width+tr*s}return w}
 let DEFAULTS={fonts:{},bgs:{}},CUSTOM={},SHARED={},FACES=[],fontChain=Promise.resolve(),gen=0;
 const fontSrc=k=>CUSTOM[k]||DEFAULTS.fonts[k]||SHARED[k];
+addEventListener('thekla-kit',()=>reloadFonts());
 function reloadFonts(){fontChain=fontChain.then(async()=>{const g=++gen,nf={},faces=[];for(const k of['display','ultra','body']){nf[k]='TNo'+k+g;const src=fontSrc(k);if(!src)continue;
     try{const buf=src.blob?await src.blob.arrayBuffer():await(await fetch(src.url)).arrayBuffer();const f=new FontFace('T'+k+g,buf,{weight:'100 900'});await f.load();document.fonts.add(f);faces.push(f);nf[k]='T'+k+g}catch(e){}}
-  for(const f of FACES)document.fonts.delete(f);FACES=faces;FAM=nf;MC=new Map();CAP={};render()}).catch(()=>{});return fontChain}
+  for(const f of FACES)document.fonts.delete(f);FACES=faces;W={};if(window.TheklaKit)TheklaKit.fill(nf,W);FAM=nf;MC=new Map();CAP={};render()}).catch(()=>{});return fontChain}
 
 /* ---------- images: backgrounds, photos (duotone), marks ---------- */
 const BG={};async function loadBg(th,fk){const k=th+'/'+fk,src=DEFAULTS.bgs[k];BG[k]=null;if(!src)return;try{const bl=await(await fetch(src.url)).blob();const i=new Image();i.src=URL.createObjectURL(bl);await i.decode();BG[k]=i}catch(e){}}

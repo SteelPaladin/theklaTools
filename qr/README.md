@@ -32,4 +32,4 @@ All dot, corner, colourway and anchor-logo combinations were tested with the ZXi
 
 ## Fonts
 
-The fonts are only used for captions. They are commercial and **not** in this public repo: upload them once in the page, or they are picked up from the other Thekla tools in the same browser.
+Garage Gothic and Gotham load automatically from Thekla’s Adobe Fonts web project (`use.typekit.net/bzx4iqd.css`). No font files are stored in this repo and nothing needs uploading.
