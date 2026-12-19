@@ -267,6 +267,20 @@ td.n{white-space:nowrap}
 </div></section>
 
 <style>
+@font-face{font-family:Boxpot;src:url(fonts/Boxpot.woff2) format("woff2");font-display:swap}
+.prlogo img{display:block;width:min(100%,640px);height:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:28px}
+.two figure,.lockups figure{margin:0}.two img{width:100%;display:block;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.two figcaption,.lockups figcaption{font-size:14px;color:#d9d1bf;margin-top:10px}
+.cols3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px}
+.lockups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px;align-items:end}
+.lockups figure{background:#F1E9D4;padding:18px;display:grid;gap:4px;align-content:end}
+.lockups img{width:100%;height:190px;object-fit:contain;display:block}
+.lockups figcaption{color:#3a3a36}
+.ptype{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:12px}
+.spec-boxpot{font:400 clamp(30px,4vw,46px)/1.02 Boxpot,Impact,sans-serif;text-transform:uppercase;color:#F6EEDB;background:#1b1b1a;padding:22px 20px}
+.spec-univers{font:500 clamp(14px,1.6vw,18px)/1.3 univers-next-pro-condensed,"Univers Condensed","Arial Narrow",sans-serif;text-transform:uppercase;text-align:center;color:#F6EEDB;background:#1b1b1a;padding:22px 16px;letter-spacing:.01em}
+@media(max-width:860px){.two,.cols3,.ptype{grid-template-columns:1fr}.lockups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #pressure{background:#232323;color:#F6EEDB}
 #pressure h2{color:#E72422;font-size:clamp(64px,11vw,140px)}
 .night{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:26px;align-items:start}
@@ -286,39 +300,49 @@ td.n{white-space:nowrap}
 @media(max-width:860px){.night{grid-template-columns:1fr}}
 </style>
 <section class="band" id="pressure"><div class="in">
-  <h2>Pressure</h2>
+  <h2 class="prlogo"><img src="img/pressure-logo-short.webp" alt="Pressure" width="1200" height="352"></h2>
   <div class="meta"><span style="background:#E72422;color:#F6EEDB">Every Thursday</span><span style="background:#F6EEDB;color:#232323">9:30PM–3AM</span><span style="border:2px solid #F6EEDB">Indie &amp; alternative</span></div>
-  <p class="lede" style="color:#d9d1bf">Bristol’s home of alternative. Pressure breaks from the clean Thekla look on purpose: it’s a photocopied gig flyer from 1979, torn, smudged and loud.</p>
-  <div class="night">
-    <img class="poster" style="position:sticky;top:80px" src="img/pressure-poster.jpg" alt="Pressure A3 poster: melting red PRESSURE lettering over a black and white collage of a singer, a phone and hands" loading="lazy">
-    <div>
-      <h3>Colour</h3>
-      <p>Three inks only, like a two-colour print run on black paper.</p>
-      <div class="pal" data-pal="pressure"></div>
-      <h3>Type</h3>
-      <p><b>Title:</b> heavy condensed caps (the PRESSURE logotype), stacked and repeated, melting and dragging down into the image. Use the supplied logotype; don’t retype it.</p>
-      <p><b>Shouts:</b> ransom-note cut-out letters in cream, mixed sizes and baselines, for slogans like “THE UK’S BIGGEST &amp; BEST INDIE ALTERNATIVE NIGHT” and <b>#THEKLATHURSDAY</b>.</p>
-      <p><b>Info:</b> one or two centred lines of condensed bold caps in cream at the foot (Garage Gothic works here), with the 18 badge in a red circle to the right and the sponsor mark to the left.</p>
-      <h3>Imagery</h3>
-      <p>High-contrast black and white photocopy collage: faces, hands, old phones, guitars. Grain, halftone and specks are welcome. Red is used for flames and ribbons that tie the title into the photo, plus small starbursts and glows.</p>
-      <div class="crops">
-        <figure><img src="img/pr-ransom.jpg" alt="Cut-out ransom-note lettering in cream" loading="lazy"><figcaption>Ransom-note shouts</figcaption></figure>
-        <figure><img src="img/pr-collage.jpg" alt="Black and white photocopy collage with red flames" loading="lazy"><figcaption>Xerox collage, red flames</figcaption></figure>
-        <figure class="wide"><img src="img/pr-info.jpg" alt="Info line in cream condensed caps with 18 badge" loading="lazy"><figcaption>Info line and 18 badge</figcaption></figure>
-      </div>
-      <h3>Keep</h3>
-      <p>Free entry before 10PM, two rooms, 2-4-1 drinks all night: always in the info line. The paper texture stays on every format; never use flat black.</p>
-    </div>
+  <p class="lede" style="color:#d9d1bf">Bristol’s home of alternative. Pressure breaks from the clean Thekla look on purpose. It borrows from horror film posters like <i>Scream</i>: one huge title, a screaming face, a ringing telephone, flames. All of it is printed like a photocopied flyer from 1979, torn, smudged and loud.</p>
+  <div class="two">
+    <figure><img src="img/pressure-poster.jpg" alt="Standard Pressure poster: melting red PRESSURE title over a black and white collage of a screaming singer, a phone and hands, on charcoal" loading="lazy"><figcaption><b>Standard</b>, every week. Red and cream on charcoal paper.</figcaption></figure>
+    <figure><img src="img/pressure-poster-inverted.jpg" alt="Inverted Pressure poster for a special event: red title and black lettering on cream paper, with a black and white photo of the featured act" loading="lazy"><figcaption><b>Inverted</b>, for special events and guests. Red and black on cream paper, with the featured act cut out in black and white.</figcaption></figure>
+  </div>
+  <div class="cols3">
+    <div><h3>Standard colours</h3><div class="pal" data-pal="pressure"></div></div>
+    <div><h3>Inverted colours</h3><div class="pal" data-pal="pressureInv"></div></div>
+  </div>
+
+  <h3 style="margin-top:34px">The title</h3>
+  <p>The PRESSURE lettering is custom artwork, not a font. Never retype it. Use the supplied files in red only, and pick the lockup that suits the space.</p>
+  <div class="lockups">
+    <figure class="lk1"><img src="img/pressure-logo-extended.webp" alt="Pressure extended logo melting straight down" loading="lazy"><figcaption><b>Extended</b>: melts straight down. A3 posters and 9:16 stories, with the photo collage under the drip.</figcaption></figure>
+    <figure class="lk2"><img src="img/pressure-logo-extended-2.webp" alt="Pressure logo melting down and sweeping right" loading="lazy"><figcaption><b>Extended 2</b>: drips down and sweeps right. 4:5 posts with the info on the right.</figcaption></figure>
+    <figure class="lk3"><img src="img/pressure-logo-extended-3.webp" alt="Pressure logo with a long trail to the right" loading="lazy"><figcaption><b>Extended 3</b>: a long trail to the right. Facebook banners and other wide formats.</figcaption></figure>
+    <figure class="lk4"><img src="img/pressure-logo-short.webp" alt="Pressure single-line logo" loading="lazy"><figcaption><b>Shortened</b>: one line, no melt. Small sizes, listings, stickers and avatars.</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:34px">Type</h3>
+  <div class="ptype">
+    <div><div class="spec-boxpot">The UK’s biggest &amp; best indie alternative night</div><p><b>Boxpot</b>, by Nick Polifroni (free licence, credit the designer). It’s for slogans and shouts like <b>#THEKLATHURSDAY</b> and “FT. STIFF BIZKIT”. Set in capitals with mixed sizes and baselines, so it looks cut out and stuck down. In cream on the standard poster and charcoal on the inverted one; the guest’s name can go red.</p></div>
+    <div><div class="spec-univers">9:30PM every Thursday at Thekla Bristol, BS1 4RB. Free entry before 10PM.<br>Two rooms of indie &amp; alternative anthems until 3AM, 2-4-1 drinks all night</div><p><b>Univers Next Pro Condensed Medium</b>, from the Thekla Adobe Fonts project (<code>univers-next-pro-condensed</code>, weight 500). It’s for the strapline at the top (“BRISTOL’S HOME OF ALTERNATIVE”) and the info lines at the foot: capitals, centred, one or two lines. The 18 badge goes in a red circle on the right, and the sponsor mark on the left.</p></div>
+  </div>
+
+  <div class="cols3" style="margin-top:20px">
+    <div><h3>Imagery</h3><p>High-contrast black and white photocopy collage: a screaming face, hands, old telephones, a dog or guitar, and on special events the guest act cut out from their photo. Grain, halftone and specks are welcome. Red is for the flames and ribbons that tie the title into the photo, plus small starbursts and lens-flare glows.</p>
+      <div class="crops"><figure><img src="img/pr-collage.jpg" alt="Black and white photocopy collage with red flames" loading="lazy"><figcaption>Xerox collage, red flames</figcaption></figure><figure><img src="img/pr-ransom.jpg" alt="Boxpot lettering in cream" loading="lazy"><figcaption>Boxpot shouts</figcaption></figure></div></div>
+    <div><h3>Keep</h3><p>Free entry before 10PM, the closing time and 2-4-1 drinks always go in the info line. The paper texture stays on every format: never use flat black or flat cream. For a special event, add the date, the guest and the room (for example, “STIFF BIZKIT SHOW ON TOP DECK”) to the first info line.</p>
+      <h3>Don’t</h3><p>Don’t recolour the title, set it in a font, or stretch a lockup to fit. Don’t use Garage Gothic or Gotham on Pressure artwork, and don’t add the Thekla flash art.</p></div>
   </div>
 </div></section>
 
 <style>
 #pop{background:#111 url(img/pc-type.jpg) center/cover;color:#fff;position:relative;isolation:isolate}
 #pop::before{content:'';position:absolute;inset:0;background:rgba(10,11,11,.9);z-index:-1}
-#pop h2{font-size:clamp(56px,10vw,128px);line-height:.9}
+#pop h2{font-size:clamp(38px,10.5vw,128px);line-height:.9;overflow-wrap:anywhere}
 #pop h2 span:nth-child(1){color:#F057B5}#pop h2 span:nth-child(2){color:#F0DD36}
 .stackrow{display:grid;gap:2px;margin-top:12px}
-.stackrow div{font:700 clamp(24px,3.4vw,40px)/1 var(--head);text-transform:uppercase;letter-spacing:.02em}
+.licnote{background:rgba(240,221,54,.12);border-left:3px solid #F0DD36;padding:8px 12px;font-size:14px}
+.stackrow div{font:700 clamp(24px,3.4vw,40px)/1 Avilock,var(--head);text-transform:uppercase;letter-spacing:.02em}
 </style>
 <section class="band" id="pop"><div class="in">
   <h2><span>Pop</span> <span>Confessional</span></h2>
@@ -331,8 +355,8 @@ td.n{white-space:nowrap}
       <p>Six neons on a scratched chalkboard black. Each line of type takes its own colour.</p>
       <div class="pal" data-pal="pop"></div>
       <h3>Type</h3>
-      <p><b>Headlines:</b> heavy condensed caps set full width, one fact per line, each line a different neon. Scale each line to fill the width, so short lines get bigger.</p>
-      <div class="stackrow" aria-hidden="true"><div style="color:#F057B5">Pop Confessional</div><div style="color:#F0DD36">Every Saturday night</div><div style="color:#ECA12C">Non-stop pop bangers</div><div style="color:#C019F0;letter-spacing:.2em">Drinks deals</div><div style="color:#6EC947">9:30PM–4AM · Thekla</div></div>
+      <p><b>Headlines: Avilock</b>, by Namara Creative (<a href="https://www.dafont.com/avilock.font">DaFont</a>). Heavy condensed capitals set full width, one fact per line, each line a different neon. Scale each line to fill the width, so short lines get bigger.</p><p class="licnote"><b>Licence:</b> DaFont lists Avilock as free for personal use only, with no commercial use. Pop Confessional is a paid night, so buy a commercial licence from Namara Creative before using it on artwork.</p>
+      <div class="stackrow" aria-hidden="true"><div style="color:#F057B5">Pop Confessional</div><div style="color:#F0DD36">Every Saturday night</div><div style="color:#ECA12C">Non-stop pop bangers</div><div style="color:#C019F0;letter-spacing:.2em">Drinks deals</div><div style="color:#6EC947">9:30PM–4AM · Thekla</div></div><p style="font-size:13px;opacity:.7;margin-top:6px">Shown in Avilock if it’s installed on this computer; otherwise Garage Gothic stands in.</p>
       <p><b>Hand lettering:</b> the marker-pen style on the cassette label (“CONFESS YOUR SINS”) is for the logo and small notes only.</p>
       <h3>Imagery</h3>
       <p>Flat cartoon stickers with thick black outlines: the pink cassette (the logo), brick and flip phones with faces, praying hands, peace signs, dice, daisies, clouds, stars and sparkles. Scatter them round the edges and keep the middle for the words, the same frame-not-fill rule as the flash art.</p>
@@ -361,7 +385,8 @@ td.n{white-space:nowrap}
 <script>
 {
 const MAIN=[['Navy','#001E28','0 30 40','Grounds, text, logo, on-sale bars'],['Red','#BD1212','189 18 18','Date pills, headings, borders, flash'],['Pink','#E52342','229 35 66','Thekla Club, stickers, small accents'],['Cream','#F4F1E8','244 241 232','Text on navy and red, paper tone'],['Off-white','#F7F7F7','247 247 247','Ground behind the light flash']];
-const NIGHT={pressure:[['Red','#E72422','Title, flames, 18 badge'],['Cream','#F6EEDB','Shouts, info line'],['Charcoal','#232323','Paper-textured ground']],
+const NIGHT={pressure:[['Red','#E72422','Title, flames, 18 badge'],['Cream','#F6EEDB','Boxpot shouts, info line'],['Charcoal','#232323','Paper-textured ground']],
+  pressureInv:[['Red','#E72324','Title, flames, guest name'],['Charcoal','#21211F','Boxpot shouts, info line'],['Cream','#F1E9D4','Paper-textured ground']],
   pop:[['Pink','#F057B5','Title, cassette'],['Yellow','#F0DD36','Cassette label, line 2'],['Orange','#ECA12C','Line 3, stars'],['Purple','#C019F0','Line 4, phone'],['Green','#6EC947','Time line, clouds'],['Cyan','#4DD1D6','Dice, screens'],['Blue','#0E21DD','Stars, outlines'],['Black','#0A0B0B','Chalkboard']]};
 const light=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150};
 const toast=document.getElementById('toast');
