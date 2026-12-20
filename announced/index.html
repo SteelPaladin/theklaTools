@@ -94,6 +94,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   <section class="panel" data-panel="look" hidden>
     <h3>Background</h3>
     <div class="themes" id="themes"></div>
+    <div class="g2f" style="display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end;margin-top:10px"><label class="fld">Flash artwork<select id="s_flashMode"><option value="template">Template layout</option><option value="shuffle">Shuffled from a seed</option></select></label><label class="fld">Seed<input id="s_flashSeed" type="number" min="1" max="99999" style="width:96px"></label><button class="btn ghost sm" id="flashDice" type="button" title="New random seed">Shuffle</button></div>
+    <p class="hint">Shuffled uses the same flash pieces and border layout as the template, rearranged. Keep the seed number to get the same layout again. Applies to the Flash light and Flash red backgrounds.</p>
     <div class="grid2" style="margin-top:8px"><label class="fld">Photo treatment<select id="s_photoStyle"><option value="red">Duotone navy and red</option><option value="cream">Duotone navy and cream</option><option value="mono">Black and white</option><option value="orig">Original colour</option></select></label></div>
     <h3>Heading</h3>
     <div class="grid2"><label class="fld">Heading<input id="s_title"></label><label class="fld">Line under (optional)<input id="s_sub" placeholder="e.g. NEW SHOWS"></label></div>
@@ -190,7 +192,7 @@ const PAL={light:{bg:'#F7F7F7',title:'#001E28',sub:'#BD1212',pill:['#BD1212','#F
   photo:{bg:'#001E28',title:'#FFFFFF',sub:'#F4F1E8',pill:['#BD1212','#F4F1E8'],tag:['#F4F1E8','#001E28'],name:'#FFFFFF',small:'#F4F1E8',muted:'rgba(255,255,255,.72)',bar:['#BD1212','#F4F1E8'],pre:['#F4F1E8','#001E28'],foot:'#FFFFFF',stamp:'#BD1212',rule:'rgba(255,255,255,.3)',frame:'#FFFFFF'}};
 const layDef=(th,fk)=>{const [l,r,t,b,tt,ts,fy,fh]=BOX[th][fk];return{l,r,t,b,titleTop:tt,titleSize:ts,footY:fy,footLogoH:fh,cols:'auto',size:'auto',maxSize:Math.round(FMT[fk].base*3),fixed:FMT[fk].base,valign:th==='photo'?'bottom':'center',gut:fk==='fb'?60:40,qr:fk==='fb',qrSize:fk==='fb'?120:130}};
 const allLay=()=>{const o={};for(const [th] of THEMES){o[th]={};for(const fk of FKS)o[th][fk]=layDef(th,fk)}return o};
-const DEF={theme:'light',photoStyle:'red',title:'JUST ANNOUNCED',sub:'',stamp:true,year:true,details:true,tfmt:'12',combine:true,nowSwitch:true,onWord:'ON SALE',preWord:'PRE-SALE',onNote:'',align:'auto',spacing:1,photoSize:1,guides:false,emoji:true,qrUrl:'https://theklabristol.co.uk',
+const DEF={flashMode:'template',flashSeed:Math.floor(Math.random()*9000)+1000,theme:'light',photoStyle:'red',title:'JUST ANNOUNCED',sub:'',stamp:true,year:true,details:true,tfmt:'12',combine:true,nowSwitch:true,onWord:'ON SALE',preWord:'PRE-SALE',onNote:'',align:'auto',spacing:1,photoSize:1,guides:false,emoji:true,qrUrl:'https://theklabristol.co.uk',
   footer:{show:true,icons:true,web:'theklabristol.co.uk',ig:'theklabris',fb:'theklabristol'},logo:true,lay:allLay()};
 let S=clone(DEF),shows=[],caption='',capEdited=false;const LKEY='thekla-announce-v1';
 try{const c=JSON.parse(localStorage.getItem(LKEY)||'null');if(c){S=deepMerge(clone(DEF),c.S||{});shows=c.shows||[];caption=c.caption||'';capEdited=!!c.capEdited}}catch(e){}
@@ -227,6 +229,12 @@ function reloadFonts(){fontChain=fontChain.then(async()=>{const g=++gen,nf={},fa
   for(const f of FACES)document.fonts.delete(f);FACES=faces;W={};if(window.TheklaKit)TheklaKit.fill(nf,W);FAM=nf;MC=new Map();CAP={};render()}).catch(()=>{});return fontChain}
 
 /* ---------- images: backgrounds, photos (duotone), marks ---------- */
+
+/* shuffled flash: the template layouts rebuilt from Jamie Muck's vector pieces, from a seed */
+const FLASHGEO={light:{s45:{band:{width:200}},s916:{band:{width:200}},fb:{band:{width:235}}},red:{s45:{edge:{side:180}},s916:{edge:{side:195,top:165,bottom:200}},fb:{edge:{side:235}}}};
+function shuffleBg(ctx,fk,F){if(S.flashMode!=='shuffle'||!window.TheklaFlash||!TheklaFlash.ready||!FLASHGEO[S.theme])return false;const light=S.theme==='light';
+  return TheklaFlash.draw(ctx,Object.assign({W:F.W,H:F.H,style:light?'bands':'edges',seed:(+S.flashSeed||1)*3+FKS.indexOf(fk),color:light?'#BD1212':'#001E28',ground:light?'#F7F7F7':'#BE1212'},FLASHGEO[S.theme][fk]))}
+addEventListener('load',()=>{if(window.TheklaFlash)TheklaFlash.load('assets/flash/flash.json').then(()=>render()).catch(()=>{})});
 const BG={};async function loadBg(th,fk){const k=th+'/'+fk,src=DEFAULTS.bgs[k];BG[k]=null;if(!src)return;try{const bl=await(await fetch(src.url)).blob();const i=new Image();i.src=URL.createObjectURL(bl);await i.decode();BG[k]=i}catch(e){}}
 const PHOTO={};
 async function loadPhoto(id){const bl=await idbGet('photo/'+id);if(!bl){delete PHOTO[id];return}const i=new Image();i.src=URL.createObjectURL(bl);try{await i.decode()}catch(e){delete PHOTO[id];return}
@@ -310,7 +318,7 @@ function drawTitle(ctx,fk){const F=FMT[fk],o=lay(fk),P=P_(),t=UP(S.title),sb=UP(
   if(sb){let s2=s1*.4;const w2=tw('display',sb,s2,.03);if(w2>maxW)s2*=maxW/w2;txt(ctx,sb,F.W/2,(t?y1+.2*s1:+o.titleTop)+cap('display')*s2,'display',s2,.03,P.sub,'center')}}
 function drawPage(ctx,fk,scale,guides){const F=FMT[fk],FT=FITS[fk],o=lay(fk),P=P_(),A_=areaOf(fk);ctx.setTransform(scale,0,0,scale,0,0);ctx.fillStyle=P.bg;ctx.fillRect(0,0,F.W,F.H);
   if(S.theme==='photo'){const p=LIST.find(s=>PHOTO[s.id]);const img=p&&toned(p.id);if(img){cover(ctx,img,0,0,F.W,F.H,.3);const g=ctx.createLinearGradient(0,0,0,F.H);g.addColorStop(0,'rgba(0,20,28,.72)');g.addColorStop(.32,'rgba(0,20,28,.25)');g.addColorStop(.55,'rgba(0,20,28,.45)');g.addColorStop(1,'rgba(0,20,28,.92)');ctx.fillStyle=g;ctx.fillRect(0,0,F.W,F.H)}}
-  else{const img=BG[S.theme+'/'+fk];if(img){const k=Math.max(F.W/img.naturalWidth,F.H/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k;ctx.drawImage(img,(F.W-iw)/2,(F.H-ih)/2,iw,ih)}}
+  else{if(shuffleBg(ctx,fk,F)){}else{const img=BG[S.theme+'/'+fk];if(img){const k=Math.max(F.W/img.naturalWidth,F.H/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k;ctx.drawImage(img,(F.W-iw)/2,(F.H-ih)/2,iw,ih)}}}
   drawTitle(ctx,fk);
   const center=S.align==='center'||(S.align==='auto'&&hero());const maxEnd=Math.max(0,...FT.res.ends),cbh=FT.cb?FT.cb.h:0,off=o.valign==='center'?Math.max(0,(A_.h-maxEnd-cbh)/2):o.valign==='bottom'?Math.max(0,A_.h-maxEnd-cbh):0;
   FT.res.cols.forEach((col,i)=>{const C=FT.cols[i];let y=C.y+off;col.forEach((b,j)=>{drawBlock(ctx,b,C,y,center);if(j<col.length-1&&!hero()){ctx.fillStyle=P.rule;ctx.fillRect(C.x+(center?C.w*.3:0),y+b.core+(b.h-b.core)/2-.75,center?C.w*.4:C.w*.5,1.5)}y+=b.h})});
@@ -451,6 +459,11 @@ function drawFontSlots(){const box=$('#fontSlots');box.textContent='';for(const 
   const acts=document.createElement('div');acts.className='row';acts.append(up);if(cur){const rm=document.createElement('button');rm.className='btn ghost sm';rm.textContent=def?'Use default':'Remove';rm.onclick=async()=>{await idbDel('fonts/'+k);delete CUSTOM[k];await reloadFonts();drawFontSlots()};acts.append(rm)}d.append(t,acts);box.append(d)}
   $('#fontHint').textContent=DEFAULTS.fonts.display?'The template fonts are built in. Upload a font file to use something else.':'Upload Garage Gothic, Gotham Ultra and Gotham Medium once, or they are picked up from the listings maker in this browser.'}
 
+
+{const m=document.getElementById('s_flashMode'),sd=document.getElementById('s_flashSeed'),dc=document.getElementById('flashDice');
+  m.value=S.flashMode||'template';sd.value=S.flashSeed;const sync=()=>{sd.disabled=dc.disabled=m.value!=='shuffle'};sync();
+  m.onchange=()=>{S.flashMode=m.value;sync();save();render()};sd.oninput=()=>{const v=parseInt(sd.value,10);if(v>0){S.flashSeed=v;save();render()}};
+  dc.onclick=()=>{S.flashSeed=Math.floor(Math.random()*90000)+1000;sd.value=S.flashSeed;if(m.value!=='shuffle'){m.value='shuffle';S.flashMode='shuffle';sync()}save();render()}}
 /* ---------- tabs and start ---------- */
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.panel').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab)});
 function status(t){$('#status').textContent=t}
@@ -470,6 +483,7 @@ document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',(
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="assets/flash/flash.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="assets/print/print.js"></script>
